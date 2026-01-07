@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sayt Nomi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1 id="site-title">Sayt Nomi</h1>
+  <nav aria-label="Asosiy menyu">
+    <ul>
+      <li><a href="index.html">Bosh sahifa</a></li>
+      <li><a href="about.html">Biz haqimizda</a></li>
+      <li><a href="services.html">Xizmatlar</a></li>
+      <li><a href="blog.html">Yangiliklar</a></li>
+      <li><a href="audio.html">Audio darslar</a></li>
+      <li><a href="contact.html">Aloqa</a></li>
+      <li><a href="language.html">Til sozlamalari</a></li>
+    </ul>
+  </nav>
+</header>
+Ro'ziqulov Hasan, [29.12.2025 18:54]
+.<main>
+  <section>
+    <h2>Til sozlamalari</h2>
+    <p>Quyidagi til variantlardan birini tanlang:</p>
+    <button onclick="setLanguage('uz')">O‘zbekcha</button>
+    <button onclick="setLanguage('en')">English</button>
+    <button onclick="setLanguage('ru')">Русский</button>
+    <button onclick="setLanguage('fr')">Français</button>
+    <button onclick="setLanguage('es')">Español</button>
+    <button onclick="setLanguage('de')">Deutsch</button>
+    <button onclick="setLanguage('zh')">中文</button>
+    <button onclick="setLanguage('ar')">العربية</button>
+
+    <audio controls aria-label="Til tanlash audio">
+      <source src="audio/language.mp3" type="audio/mpeg">
+    </audio>
+  </section>
+</main>
+.<main>
+  <section>
+    <h2>Til sozlamalari</h2>
+    <p>Quyidagi til variantlardan birini tanlang:</p>
+    <button onclick="setLanguage('uz')">O‘zbekcha</button>
+    <button onclick="setLanguage('en')">English</button>
+    <button onclick="setLanguage('ru')">Русский</button>
+    <button onclick="setLanguage('fr')">Français</button>
+    <button onclick="setLanguage('es')">Español</button>
+    <button onclick="setLanguage('de')">Deutsch</button>
+    <button onclick="setLanguage('zh')">中文</button>
+    <button onclick="setLanguage('ar')">العربية</button>
+
+    <audio controls aria-label="Til tanlash audio">
+      <source src="audio/language.mp3" type="audio/mpeg">
+    </audio>
+  </section>
+</main>
+
+
+const translations = {
+  uz: { "site-title":"Sayt Nomi", "welcome":"Xush kelibsiz!" },
+  en: { "site-title":"Site Name", "welcome":"Welcome!" },
+  ru: { "site-title":"Название сайта", "welcome":"Добро пожаловать!" },
+  fr: { "site-title":"Nom du site", "welcome":"Bienvenue!" },
+  es: { "site-title":"Nombre del sitio", "welcome":"¡Bienvenido!" },
+  de: { "site-title":"Seitenname", "welcome":"Willkommen!" },
+  zh: { "site-title":"网站名称", "welcome":"欢迎！" },
+  ar: { "site-title":"اسم الموقع", "welcome":"أهلا بك!" }
+};
+
+function setLanguage(lang) {
+  for (let id in translations[lang]) {
+    const el = document.getElementById(id);
+    if(el) el.textContent = translations[lang][id];
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const userLang = navigator.language.slice(0,2);
+  if(translations[userLang]) setLanguage(userLang);
+  else setLanguage("uz");
+});

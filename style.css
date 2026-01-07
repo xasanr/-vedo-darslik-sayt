@@ -1,0 +1,45 @@
+body {
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.6;
+  background-color: #000;
+  color: #fff;
+  margin: 0;
+  padding: 20px;
+}
+
+a {
+  color: #00ffcc;
+  text-decoration: none;
+}
+
+a:focus {
+  outline: 3px solid yellow;
+}
+
+ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+header, footer {
+  background-color: #111;
+  padding: 15px;
+}
+
+h1, h2, h3 {
+  color: #0ff;
+}
+
+section, article {
+  margin-bottom: 30px;
+}
+
+button {
+  padding: 10px;
+  margin: 10px 0;
+}
+
+:focus {
+  outline: 3px solid yellow;
+}
